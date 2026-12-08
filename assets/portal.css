@@ -246,20 +246,22 @@ body.portal-shot{--service-tab:#432d42}
     isolation:isolate;overflow:hidden;transition:color 120ms ease;
     box-shadow:none;transform:none;
   }
-  .portal-nav.nav-ready .portal-tab-link:not([aria-current=page]),
-  .portal-nav.nav-ready .portal-tab-link:not([aria-current=page]):hover,
-  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link:not([aria-current=page]){
+  .portal-nav.nav-ready .portal-tab-link,
+  .portal-nav.nav-ready .portal-tab-link:hover,
+  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link{
     background:transparent;color:#454d60;box-shadow:none;transform:none;
   }
-  .portal-nav.nav-ready .portal-tab-link:not([aria-current=page])::before{
+  .portal-nav.nav-ready .portal-tab-link::before{
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     border-radius:inherit;background:var(--tab-panel);
     transform:scaleY(0);transform-origin:top center;opacity:0;
     transition:transform 170ms cubic-bezier(.22,.72,.25,1),opacity 110ms ease;
   }
-  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link:not([aria-current=page]){color:#fff}
-  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link:not([aria-current=page])::before{transform:scaleY(1);opacity:1}
-  .portal-nav.nav-ready .portal-tab-link[aria-current=page]{background:var(--tab-panel);color:#fff;transform:none}
+  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link{color:#fff}
+  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link::before{transform:scaleY(1);opacity:1}
+  .portal-nav.nav-ready .portal-tab-link[aria-current=page]{background:transparent;color:#454d60;transform:none}
+  .portal-nav.nav-ready .portal-tab.is-open>.portal-tab-link[aria-current=page]{color:#fff}
+  .portal-nav:not(.nav-ready) .portal-tab-link[aria-current=page]{background:transparent;color:#454d60;transform:none}
   /* One surface survives tab switches: only its color changes. */
   .portal-nav.nav-ready::before{
     content:"";position:absolute;z-index:50;left:0;right:0;top:calc(100% - 1px);
@@ -281,3 +283,27 @@ body.portal-shot{--service-tab:#432d42}
   .portal-nav.nav-ready::before,.portal-nav.nav-ready .portal-tab-link,
   .portal-nav.nav-ready .portal-tab-link::before,.portal-nav.nav-ready .portal-subnav-links a{transition:none!important}
 }
+
+/* Universal subtle pointer tilt. No continuous rendering or touch effects. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .tilt-card{transition:transform 180ms ease,box-shadow 180ms ease}
+  .tilt-card.is-tilting{position:relative;z-index:2;transform:perspective(1000px) translateY(-2px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform 95ms ease-out,box-shadow 180ms ease;box-shadow:0 12px 26px rgba(20,25,42,.12)}
+}
+.star-cover{padding:0;overflow:hidden;background:#242039}
+.star-cover img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+.star-hero-icon{background:none;padding:0;overflow:hidden;box-shadow:none}
+.star-hero-icon img{width:auto;height:100%;aspect-ratio:1;object-fit:contain;border-radius:16px}
+.game-news-list{display:grid;gap:10px}
+.game-news-card{border:1px solid #30394a;background:#1d2432;border-radius:13px;scroll-margin-top:90px}
+.game-news-card summary{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;list-style:none}
+.game-news-card summary::-webkit-details-marker{display:none}
+.news-category{color:#c5bbff;font-size:11px;white-space:nowrap;font-weight:700}
+.news-expand{margin-left:auto;color:#c5bbff}
+.game-news-card[open] .news-expand{transform:rotate(45deg)}
+.game-news-body{padding:0 18px 18px;line-height:1.8}
+.game-news-body h3{font-size:17px}
+.home-news-list{display:grid;gap:4px;margin:12px 0}
+.home-news-list a{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #e5e8ef;color:inherit;font-size:12px}
+.home-news-list a span:first-child{color:#6554c4;white-space:nowrap;font-size:10px}
+.home-news-list a span:last-child{margin-left:auto}
+@media(max-width:520px){.game-news-card summary{gap:8px;padding:13px;font-size:13px}.game-news-body{font-size:13px}.star-cover img{object-position:center}}
