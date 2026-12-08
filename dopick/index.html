@@ -1,0 +1,114 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DoPick · 상품 찾기 | DOPD CONTENTS</title><meta name="description" content="도피디 콘텐츠 공식 홈페이지 · 게임, 소프트웨어, 쇼핑, 영상 제작 및 새로운 프로젝트"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/portal.css"></head><body><header class="portal-top"><div class="portal-bar"><a class="portal-brand" href="/"><span class="portal-mark">D</span><span><b>DOPD CONTENTS</b><small>도피디 콘텐츠</small></span></a><nav aria-label="주 메뉴" class="portal-nav"><a href="/">HOME</a><a href="/doplay/">DoPlay</a><a href="/doone/">DO:ONE</a><a href="/dopick/" aria-current="page">DoPick</a><a href="/doshot/">DoShot</a></nav></div></header><main><div class="brand-strip"><div class="wrap"><a class="brand" href="/dopick/"><span class="logo">D</span><span><b>DoPick</b><small>AI 쇼츠로 발견하는 상품</small></span></a><div class="subnav"><a href="#products">상품찾기</a><a href="#request">상품요청</a></div></div></div><section class="hero">
+    <div>
+      <span class="eyebrow">AI SHORTS × SHOPPING</span>
+
+      <h1>
+        영상에서 본 제품,<br>
+        <em>바로 찾아보세요.</em>
+      </h1>
+
+      <p>
+        제품번호, 상품명, 상황별 키워드로 검색하세요.
+        추석선물, 육아템, 생활용품까지 한 곳에서 정리합니다.
+      </p>
+
+      <!-- 쿠팡 파트너스 고지 문구 -->
+      <p style="
+        font-size: 12px;
+        color: #9296a0;
+        margin-top: -12px;
+        margin-bottom: 24px;
+        line-height: 1.5;
+      ">
+        (이 게시물은 쿠팡 파트너스 활동의 일환으로,
+        이에 따른 일정액의 수수료를 제공받습니다.)
+      </p>
+
+      <div class="search">
+        <input
+          id="q"
+          placeholder="예: 003 / 추석 선물 / 아기 칫솔"
+        >
+        <button id="searchBtn">검색</button>
+      </div>
+
+      <div id="quickCats" class="chips"></div>
+    </div>
+
+    <div class="hero-card">
+      <span>이번 주 추천</span>
+      <strong>
+        AI 광고로 먼저 보고<br>
+        필요한 제품만 골라보기
+      </strong>
+      <p>
+        영상으로 먼저 이해하고 선택하는 상품 큐레이션.
+      </p>
+    </div>
+  </section><section id="products" class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">PRODUCTS</span>
+        <h2>추천 상품</h2>
+      </div>
+      <span id="count" class="muted"></span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div id="empty" class="empty hidden">
+      <h3>찾으시는 상품이 아직 없어요.</h3>
+      <p>
+        원하는 제품을 요청해주시면
+        다음 콘텐츠 후보로 검토할게요.
+      </p>
+      <a class="btn secondary" href="#request">
+        상품 요청하기
+      </a>
+    </div>
+  </section><section id="request" class="section soft"><div class="two"><div><span class="eyebrow">REQUEST</span><h2>찾는 상품이 없나요?</h2><p>원하는 상품이나 쿠팡 링크를 보내주세요. 도픽에 추가해드릴게요.</p><p>영상 아이디어 및 광고 제작 문의는 <a class="text-link" href="/doshot/#request">DoShot</a>에서 접수합니다.</p></div><form id="requestForm" class="panel">
+
+        <label>
+          요청 유형
+          <select name="type">
+            <option>상품 등록 요청</option>
+            <option>기타 문의</option>
+          </select>
+        </label>
+
+        <label>
+          상품명 / 브랜드
+          <input name="product_name" required>
+        </label>
+
+        <label>
+          상품 링크
+          <input
+            name="product_url"
+            placeholder="쿠팡 등 상품 링크"
+          >
+        </label>
+
+        <label>
+          요청 내용
+          <textarea
+            name="message"
+            rows="4"
+            placeholder="원하는 상품이나 문의 내용을 자유롭게 적어주세요."
+          ></textarea>
+        </label>
+
+        <label>
+          연락처
+          <input
+            name="contact"
+            placeholder="이메일 / 인스타 / 카카오 등"
+          >
+        </label>
+
+        <button class="btn" type="submit">
+          요청 보내기
+        </button>
+
+        <p id="requestMsg" class="form-msg"></p>
+      </form></div></section></main><footer class="portal-footer"><div><b>DOPD CONTENTS</b><span>© 2026 DOPD CONTENTS</span></div><div><a href="/doshot/#request">제작 문의</a><a href="/admin.html">관리자</a></div></footer><script src="/assets/app.js"></script><script src="/assets/request-form.js"></script><script>if(location.hash==='#ad')location.replace('/doshot/#ad');</script></body></html>

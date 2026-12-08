@@ -33,20 +33,20 @@ function renderPagination(totalPages){
 }
 function applyFilters(resetPage=true){
   const t=searchTerm.trim().toLowerCase();
-  filteredProducts=products.filter(p=>(!currentCategory||p.category===currentCategory)&&(!t||[p.product_no,p.name,p.category,p.tags,p.description].join(' ').toLowerCase().includes(t)));
+  filteredProducts=products.filter(p=>(!currentCategory||p.category===currentCategory)&&(!t||(/^\d+$/.test(t)?Number(p.product_no)===Number(t):[p.product_no,p.name,p.category,p.tags,p.description].join(' ').toLowerCase().includes(t))));
   if(resetPage)currentPage=1; renderPage();
   quickCats.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',(b.dataset.c||'')===currentCategory));
 }
 function filter(t){searchTerm=t;applyFilters(true)}
 async function load(){
-  products=await(await fetch('/api/products')).json();filteredProducts=[...products];
+  const response=await fetch('/api/products');if(!response.ok)throw Error('상품 조회 실패');products=await response.json();if(!Array.isArray(products))throw Error('상품 데이터 오류');filteredProducts=[...products];
   const cats=[...new Set(products.map(x=>x.category).filter(Boolean))];
   quickCats.innerHTML=`<button class="chip active" data-c="">전체</button>`+cats.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   quickCats.querySelectorAll('button').forEach(b=>b.onclick=()=>{currentCategory=b.dataset.c||'';applyFilters(true)});
-  renderPage();
+  const params=new URLSearchParams(location.search);q.value=params.get('q')??params.get('product_no')??params.get('productNo')??params.get('search')??'';filter(q.value);
 }
 document.querySelector('#searchBtn').onclick=()=>filter(q.value);q.addEventListener('keydown',e=>e.key==='Enter'&&filter(q.value));
-document.querySelector('#requestForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const j=await(await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)})).json();document.querySelector('#requestMsg').textContent=j.ok?'요청이 접수됐습니다. 확인 후 연락드릴게요.':'전송에 실패했습니다.';if(j.ok)e.target.reset()});
+
 let lastMobile=window.matchMedia('(max-width: 520px)').matches;
 window.addEventListener('resize',()=>{const mobile=window.matchMedia('(max-width: 520px)').matches;if(mobile!==lastMobile){lastMobile=mobile;currentPage=1;renderPage()}});
-window.setRequestType=t=>document.querySelector('[name="type"]').value=t;load();
+load().catch(()=>{count.textContent='상품을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'});
