@@ -170,3 +170,29 @@ html{scroll-padding-top:66px}
 .portal-footer{padding:20px var(--portal-gutter)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.service-card,.project-card{transition:none}.service-card:hover:not(.more),.project-card:hover{transform:none}}
+
+
+/* v3: folder-style selected service tabs, matched to each service palette */
+body.portal-home{--service-tab:#141a2a}
+body.portal-game{--service-tab:#111621}
+body.portal-software{--service-tab:#233852}
+body.portal-shop{--service-tab:#493d88}
+body.portal-shot{--service-tab:#432d42}
+@media(min-width:961px){
+  .portal-tools{align-self:stretch;align-items:center;gap:14px}
+  .portal-nav{align-self:stretch;align-items:flex-end;gap:3px}
+  .portal-nav a{min-height:44px;padding:0 15px;justify-content:center;border-radius:10px 10px 0 0;transition:background .16s,color .16s}
+  .portal-nav a:not([aria-current=page]):hover{background:#f0f1f5;color:#20283b}
+  .portal-nav a[aria-current=page],.portal-nav a[aria-current=page]:hover{background:var(--service-tab,#141a2a);color:#fff;box-shadow:0 -2px 8px #1015220a;transform:translateY(1px)}
+  .portal-nav a[aria-current=page]::after{display:none}
+  .portal-game .portal-top{border-bottom-color:#111621}
+  .portal-nav a:focus-visible{outline-offset:-4px}
+}
+@media(min-width:961px) and (max-width:1100px){
+  .portal-nav a{padding-inline:11px}
+}
+@media(max-width:960px){
+  .portal-menu summary,.portal-menu summary:hover,.portal-menu[open] summary{background:var(--service-tab,#141a2a);border-color:var(--service-tab,#141a2a);color:#fff}
+  .menu-links a[aria-current=page],.menu-links a[aria-current=page]:hover{background:var(--service-tab,#141a2a);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){.portal-nav a{transition:none}}
