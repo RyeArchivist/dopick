@@ -19,34 +19,53 @@
   desktop.addEventListener('change', () => { menu.open = false; });
 })();
 
-/* Desktop contextual navigation. No layout reflow; keyboard and pointer support. */
+/* A stable desktop menu layer: no close/reopen between adjacent tabs. */
 (() => {
   const nav = document.querySelector('.portal-nav');
   if (!nav) return;
-  const tabs = Array.from(nav.querySelectorAll('.portal-tab'));
+  const tabs = [...nav.querySelectorAll('.portal-tab')];
   const desktop = window.matchMedia('(min-width: 961px) and (hover: hover)');
   let opened = null;
+  let keyboard = false;
   function show(tab) {
     if (opened === tab) return;
     if (opened) opened.classList.remove('is-open');
     opened = tab;
-    if (opened) opened.classList.add('is-open');
+    if (tab) {
+      nav.style.setProperty('--hover-panel', getComputedStyle(tab).getPropertyValue('--tab-panel').trim());
+      tab.classList.add('is-open');
+      nav.classList.add('has-subnav');
+    } else {
+      nav.classList.remove('has-subnav');
+    }
   }
   nav.classList.add('nav-ready');
   tabs.forEach(tab => {
-    tab.addEventListener('pointerenter', () => { if (desktop.matches) show(tab); });
-    tab.addEventListener('pointerleave', () => {
-      if (opened === tab && !tab.contains(document.activeElement)) show(null);
+    tab.addEventListener('pointerenter', () => {
+      if (!desktop.matches) return;
+      keyboard = false;
+      show(tab);
     });
-    tab.addEventListener('focusin', () => { if (desktop.matches) show(tab); });
-    tab.addEventListener('focusout', event => {
-      if (opened === tab && !tab.contains(event.relatedTarget) && !tab.matches(':hover')) show(null);
+    tab.addEventListener('focusin', event => {
+      if (!desktop.matches) return;
+      if (event.target.matches(':focus-visible')) keyboard = true;
+      show(tab);
     });
     tab.querySelector('.portal-subnav').addEventListener('click', event => {
-      if (event.target.closest('a')) show(null);
+      if (event.target.closest('a')) { keyboard = false; show(null); }
     });
   });
+  nav.addEventListener('pointerleave', () => {
+    if (!keyboard || !nav.contains(document.activeElement)) show(null);
+  });
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) {
+      keyboard = false;
+      if (!nav.matches(':hover')) show(null);
+    }
+  });
   nav.addEventListener('keydown', event => {
+    keyboard = true;
     if (event.key === 'Escape' && opened) {
       event.preventDefault();
       const tab = opened;
@@ -55,7 +74,8 @@
     }
   });
   document.addEventListener('pointerdown', event => {
+    keyboard = false;
     if (!nav.contains(event.target)) show(null);
   });
-  desktop.addEventListener('change', () => show(null));
+  desktop.addEventListener('change', () => { keyboard = false; show(null); });
 })();
