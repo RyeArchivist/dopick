@@ -17,6 +17,8 @@
     if (!media.matches || e.pointerType !== 'mouse') return;
     const card = e.target.closest(selector);
     if (!card || card.closest('form') || e.target.closest('input,textarea,select,button')) {reset();return;}
+    // 좌우로 넘기는 게임 칸 안의 큰 카드는 기울이면 모서리가 칸 밖으로 나가 잘린다: 기울이지 않음
+    if (card.closest('.dp-viewport') && card.offsetWidth > 600) {reset();return;}
     if (card !== active) {
       reset();active = card;bounds = card.getBoundingClientRect();
       card.classList.add('tilt-card','is-tilting');
