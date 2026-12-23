@@ -90,7 +90,7 @@
 @media (max-width:720px){.one-sticker{width:46px;height:46px}.one-s1{width:52px;height:52px;left:-8px;top:-18px}.one-s3{left:124px}.one-s4{right:-6px;bottom:30px;width:48px;height:48px}.one-s6{display:none}.one-s7{right:70px}}
 
 .one-news .body table.news-num{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.one-news .body table.news-num th,.one-news .body table.news-num td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}.one-news .body table.news-num td:last-child,.one-news .body table.news-num th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-#pixelmaker .pixelmaker-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.px-h{margin:26px 0 4px;font-size:19px;letter-spacing:-.03em}.px-sub{margin:0 0 4px;font-size:13.5px;color:var(--muted)}.px-tools{grid-template-columns:repeat(4,minmax(0,1fr))}.px-tools li{word-break:keep-all}.px-tools li b{color:#3d2fd0}.px-who{margin:10px 0 4px;padding:0;list-style:none;display:grid;gap:8px}.px-who li{position:relative;padding:12px 14px 12px 38px;border-radius:13px;background:#f6f4ff;font-size:14px;line-height:1.6}.px-who li::before{content:"✓";position:absolute;left:15px;top:11px;color:#6d5dfc;font-weight:900}@media (max-width:900px){.px-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.px-tools{grid-template-columns:1fr}}#pixelmaker .pixelmaker-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
 #pixelmaker .pixelmaker-shot-editor{grid-column:1/-1}
 #pixelmaker .pixelmaker-preview{position:relative;container-type:inline-size}
 #pixelmaker .pixelmaker-window-name{position:absolute;inset:1px auto auto 1px;width:36%;height:3.75%;box-sizing:border-box;border-radius:12px 0 0 0;background:#191919;color:#fff;display:flex;align-items:center;gap:.6cqw;padding:0 .65cqw;font-size:clamp(6px,1.03cqw,13px);font-weight:700;white-space:nowrap}
@@ -149,6 +149,29 @@
     </figure>
     </div>
     <p class="sm-meta">Windows 검수 화면에 새 제품명을 적용한 미리보기입니다.</p>
+<h3 class="px-h">작업마다 맞는 도구</h3>
+<p class="px-sub">필요한 도구만 골라 설치하고, 선택한 에셋을 작업에 맞는 편집기로 바로 넘깁니다.</p>
+<ul class="sm-feat px-tools">
+<li><b>Asset Library</b>폴더 탐색 · 썸네일 · 태그와 즐겨찾기 · 투명 영역 확인</li>
+<li><b>Pixel Studio</b>픽셀 그리기 · 레이어 · 색 보정 · 원본 비교</li>
+<li><b>Cutout Studio</b>배경 지우기 · 마스크 · 투명 PNG로 저장</li>
+<li><b>Animation Studio</b>시트 분리 · 프레임 순서와 시간 · 피벗 · 앞뒤 프레임 겹쳐 보기</li>
+<li><b>Tile Studio</b>타일 아틀라스 분리 · 지형 배치 · 충돌 · 패럴랙스 미리보기</li>
+<li><b>Effect Studio</b>파티클 재생 · 배경 위에서 효과 비교</li>
+<li><b>Audio Studio</b>WAV 구간 자르기 · 음량 · 페이드</li>
+<li><b>UI Studio</b>HUD 배치 · 해상도별 안전 영역 확인</li>
+<li><b>Cutscene Studio</b>오브젝트와 카메라 키프레임 · 장면 재생</li>
+<li><b>Quality Studio</b>중복 이미지 · 누락된 리소스 경로 점검 보고서</li>
+<li><b>Game Studio</b>Godot 2D 씬 복제본에서 배치하고 다시 실행</li>
+<li><b>원본은 그대로</b>편집 결과는 사본으로 저장하고 원본 파일을 보존</li>
+</ul>
+<h3 class="px-h">이런 분께 맞습니다</h3>
+<ul class="px-who">
+<li>흩어진 게임 이미지를 한곳에서 찾고 정리하고 싶은 1인 개발자와 소규모 팀</li>
+<li>스프라이트를 고치고 움직임을 확인하는 데 여러 프로그램을 오가던 분</li>
+<li>만든 에셋이 Godot 2D 화면에서 어떻게 보이는지 바로 확인하고 싶은 분</li>
+</ul>
+<div class="sm-inquiry"><div><span class="sm-inq-eyebrow">INQUIRY</span><h3>픽메 사용 문의</h3><p>픽메를 써 보고 싶으신가요? 지금은 배포 방식을 준비하고 있어, 문의를 남겨 주시면 사용 방법을 안내해 드립니다.</p></div><div class="sm-inq-apply"><a class="sm-inq-btn" data-mail-title="픽메 사용 문의" href="mailto:dogompd@gmail.com?subject=%ED%94%BD%EB%A9%94%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98%20%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4&amp;body=%ED%94%BD%EB%A9%94%28PixelMaker%29%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98%20%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A1.%20%EC%9D%B4%EB%A6%84%20/%20%ED%8C%80%20%EC%9D%B4%EB%A6%84%3A%0A2.%20%ED%9A%8C%EC%8B%A0%EB%B0%9B%EC%9D%84%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0A3.%20%EB%A7%8C%EB%93%A4%EA%B3%A0%20%EC%9E%88%EB%8A%94%20%EA%B2%8C%EC%9E%84%20%28%EC%9E%A5%EB%A5%B4%20%C2%B7%20%EC%97%94%EC%A7%84%29%3A%0A4.%20%EC%A3%BC%EB%A1%9C%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%9E%91%EC%97%85%20%28%EC%97%90%EC%85%8B%20%EC%B0%BE%EA%B8%B0%20%C2%B7%20%ED%94%BD%EC%85%80%20%ED%8E%B8%EC%A7%91%20%C2%B7%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98%20%C2%B7%20%ED%83%80%EC%9D%BC%20%C2%B7%20%ED%9A%A8%EA%B3%BC%20%EB%93%B1%29%3A%0A5.%20%EC%82%AC%EC%9A%A9%20%ED%99%98%EA%B2%BD%20%28Windows%20%EB%B2%84%EC%A0%84%29%3A%0A6.%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%0A">✉ 사용 문의 메일 보내기</a><small>버튼을 누르면 Gmail · 메일 앱 중에서 골라 문의 양식이 채워진 채로 열립니다.<br>열리지 않으면 <code>dogompd@gmail.com</code> 으로<br>제목 「픽메 사용 문의 드립니다」로 보내 주세요.</small></div></div>
   </div>
 </section>
 <section class="portal-section" id="pixelmaker-news">
