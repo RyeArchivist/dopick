@@ -1,6 +1,6 @@
 function auth(env,req){return req.headers.get('X-Admin-Key')===env.ADMIN_KEY}
 export async function onRequestGet({request,env}){const u=new URL(request.url),admin=u.searchParams.get('admin')==='1';if(admin&&!auth(env,request))return new Response('Unauthorized',{status:401});
-  if (!admin && u.hostname === 'develop.dopick.pages.dev') {
+  if (!admin && ['develop.dopick.pages.dev', 'docontents.pages.dev'].includes(u.hostname)) {
     return fetch('https://dopick.pages.dev/api/products');
   }
   const sql=admin?'SELECT * FROM products ORDER BY product_no DESC':'SELECT * FROM products WHERE active=1 ORDER BY featured DESC, product_no DESC';const {results}=await env.DB.prepare(sql).all();return Response.json(results)}
