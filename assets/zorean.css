@@ -31,3 +31,13 @@
 .zr-on .dp-filter button.is-active,.zr-on .dp-filter button[aria-pressed="true"],.zr-on .dp-tab.zr[aria-selected="true"]{color:#1a0d04;border-color:#c96a24;background:#c96a24}
 #zorean .detail-tabs a{color:#e9a35f}#zorean .detail-tabs a:hover{color:#ffcf9c}
 #zr-news,.zr-era,#zr-news .game-news-card{scroll-margin-top:calc(var(--dp-nav-height,74px) + 72px)}
+
+/* 소개 영상은 조금 작게, 그 아래 테마곡 두 곡 (작은 별의 여행과 같은 카드) */
+#zorean .zr-film{max-width:640px;margin:4px auto 10px}
+#zorean .zr-film-note{max-width:640px;margin:0 auto 20px;text-align:center}
+#zorean .zr-ost{margin:0 0 24px;scroll-margin-top:calc(var(--dp-nav-height,74px) + 72px)}
+#zorean .zr-ost h3{margin:4px 0 6px;font-size:20px;color:#f4e3cf}
+#zorean .zr-ost .media-intro{margin:0 0 12px;color:#d8c3ab}
+#zorean .star-track{background:#1d1815;border-color:#54371f}
+#zorean .star-track strong{color:#f4e3cf}
+#zorean .star-track small{color:#c9b39c}
