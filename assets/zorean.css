@@ -11,7 +11,15 @@
 .tag-zr{color:#f0a45c}
 .dp-tab.zr img{border-radius:8px}
 .dp-tab.zr[aria-selected="true"]{background:#c96a24;border-color:#c96a24;color:#1a0d04}
-.dp-tile.zr-tile{display:block;padding:0;border:1px solid #ffffff22;background:#0b1417}
+/* 맨 위 그림 묶음: 조리안이 가장 크다 */
+.dp-tile.zr-tile{display:block;padding:0;border:1px solid #ffffff33;background:#0b1417;box-shadow:0 22px 48px #000a;width:424px;height:207px;left:auto;right:8px;bottom:0;z-index:4}
+.dp-tile.zr-tile .lbl{font-size:13px;padding:4px 10px}
+.dp-showcase{height:350px}
+.dp-showcase .dp-t1{width:172px;height:172px;left:6px;top:4px}
+.dp-showcase .dp-t2{width:264px;height:99px;right:4px;top:26px}
+.dp-showcase .dp-t1 .lbl{bottom:auto;top:10px}
+@media(max-width:900px){.game-hero.dp-hero{grid-template-columns:minmax(0,1fr)}.dp-showcase{width:100%;max-width:480px;margin-top:14px}}
+@media(max-width:520px){.dp-showcase{height:258px}.dp-tile.zr-tile{width:94%;height:auto;aspect-ratio:1024/500;right:2%}.dp-showcase .dp-t1{width:116px;height:116px;left:2px}.dp-showcase .dp-t2{width:58%;height:auto;aspect-ratio:8/3;right:2px;top:14px}}
 #zr-news .game-news-card{border-color:#54371f;background:#1d1815}
 #zr-news .news-category{color:#f0a45c}#zr-news .news-expand{color:#e08a3c}
 #zr-news .xr-ver{background:#c96a24;color:#1a0d04}
