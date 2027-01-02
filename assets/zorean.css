@@ -41,3 +41,11 @@
 #zorean .star-track{background:#1d1815;border-color:#54371f}
 #zorean .star-track strong{color:#f4e3cf}
 #zorean .star-track small{color:#c9b39c}
+
+/* 테스터 모집: 작은 별의 여행과 같은 상자, 색만 조리안 */
+.dp-tester.zr-tester{border-color:#8a5226;background:radial-gradient(ellipse at 100% 0%,#4a2a14,#1b1613 60%)}
+.zr-tester .eyebrow{color:#e9a35f}
+.zr-tester .dp-apply .btn{background:#e08a3c;color:#1c0f06}
+.zr-tester .dp-apply code{color:#ffc48a}
+#zr-news .text-link{color:#ffc48a}
+#zr-tester{scroll-margin-top:calc(var(--dp-nav-height,74px) + 56px)}
